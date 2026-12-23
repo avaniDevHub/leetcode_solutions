@@ -1,21 +1,18 @@
 class Solution {
     public int pivotIndex(int[] nums) {
-        int[] prefix= new int [nums.length];
-        int[] suffix= new int [nums.length];
-
-        for(int i=1;i<nums.length;i++)
+        int total_sum=0;
+        for(int i=0;i<nums.length;i++)
         {
-            prefix[i]= prefix[i-1]+nums[i-1];
+            total_sum+=nums[i];
         }
-        for(int j=nums.length-2; j>=0; j--)
-        {
-            suffix[j]=suffix[j+1]+ nums[j+1];
-
-        }
-        for(int k=0;k<nums.length;k++)
-        {
-            if(prefix[k]== suffix[k])
-            return k;
+        int leftsum=0;
+        for (int i = 0; i < nums.length; i++) {
+            int rightsum=total_sum- leftsum-nums[i];
+            if(leftsum==rightsum)
+            {
+                return i;
+            }
+            leftsum+=nums[i];
         }
         return -1;
     }
