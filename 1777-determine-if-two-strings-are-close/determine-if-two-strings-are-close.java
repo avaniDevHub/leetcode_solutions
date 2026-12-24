@@ -1,28 +1,27 @@
 class Solution {
     public boolean closeStrings(String word1, String word2) {
-        //HashMap + Sorting$O(n + k \log k)$$O(k)$
-        if(word1.length() != word2.length()) return false;
-        int n1= word1.length();
-        int n2=word2.length();
-        Map<Character, Integer> map1 = new HashMap<>();
-        Map<Character, Integer> map2 = new HashMap<>();
+        //Optimal — Fixed-Size Arrays + Bitmask ($O(n)$ Time, $O(1)$ Space)
 
-        for (char c : word1.toCharArray()) {
-            map1.put(c, map1.getOrDefault(c, 0) + 1);
+        if (word1.length() != word2.length()) return false;
+
+        int[] freq1 = new int[26];
+        int[] freq2 = new int[26];
+        int mask1 = 0;
+        int mask2 = 0;
+
+        for (int i = 0; i < word1.length(); i++) {
+            int idx1 = word1.charAt(i) - 'a';
+            int idx2 = word2.charAt(i) - 'a';
+            freq1[idx1]++;
+            freq2[idx2]++;
+            mask1 |= (1 << idx1);
+            mask2 |= (1 << idx2);
         }
-        for(char c: word2.toCharArray())
-        {
-            map2.put(c, map2.getOrDefault(c,0)+1);
-        }
 
-        if(! map1.keySet().equals(map2.keySet())) return false;
+        if (mask1 != mask2) return false;
 
-        List<Integer> freq1= new ArrayList<>(map1.values());
-        List<Integer> freq2= new ArrayList<>(map2.values());
-        Collections.sort(freq1);
-        Collections.sort(freq2);
-
-        return freq1.equals(freq2);
-
+        Arrays.sort(freq1);
+        Arrays.sort(freq2);
+        return Arrays.equals(freq1, freq2);
     }
 }
