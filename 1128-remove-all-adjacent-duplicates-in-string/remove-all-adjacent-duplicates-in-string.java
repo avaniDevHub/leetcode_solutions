@@ -1,28 +1,17 @@
-class Solution {
+class Solution{
     public String removeDuplicates(String s) {
-        Deque<Character> stack= new ArrayDeque<>();
-        int n= s.length();
+        //using somewhat two pointer
+        char[] arr = s.toCharArray();
+        int write = 0;
 
-        for(int i=0;i<n;i++)
-        {
-            char ch= s.charAt(i);
-            if(stack.isEmpty() || stack.peek() != ch)
-            {
-                stack.push(ch);
-
+        for (char c : arr) {
+            if (write > 0 && arr[write - 1] == c) {
+                write--;
+            } else {
+                arr[write++] = c;
             }
-            else
-            {
-                stack.pop();
-
-            }
-
         }
-        StringBuilder result = new StringBuilder();
-        while (!stack.isEmpty()) {
-            result.append(stack.pop());
-        }
-        // Reverse result since popping the stack yields characters in reverse order
-        return result.reverse().toString();
+
+        return new String(arr, 0, write);
     }
 }
