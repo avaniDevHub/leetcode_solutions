@@ -1,5 +1,6 @@
 class Solution {
     public boolean closeStrings(String word1, String word2) {
+        //HashMap + Sorting$O(n + k \log k)$$O(k)$
         if(word1.length() != word2.length()) return false;
         int n1= word1.length();
         int n2=word2.length();
