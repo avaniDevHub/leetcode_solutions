@@ -1,32 +1,49 @@
-import java.util.ArrayDeque;
-import java.util.Deque;
-
 class Solution {
     public int[] maxSlidingWindow(int[] nums, int k) {
-        int n = nums.length;
-        int[] result = new int[n - k + 1];
-        Deque<Integer> deque = new ArrayDeque<>();
+        Deque<Integer> dq= new ArrayDeque<>();
+        //store indexes in dq not values
+        int n= nums.length;
+        int[] ans= new int[n-k+1];
+        int ansIndex=0;
 
-        for (int i = 0; i < n; i++) {
-            // 1. Remove elements out of the current window bounds (front of deque)
-            if (!deque.isEmpty() && deque.peekFirst() <= i - k) {
-                deque.pollFirst();
+        // step 1:process frst k size window
+        for(int i=0;i<k;i++)
+        {
+            int element = nums[i];
+             //insert krne se phle deque m chek kro ki koi number inserting number se chota to nhi
+        //agr hai to aise number remove kro> isse ye hoga ki current window ka max sabse frst m rkha hoga
+
+            while(!dq.isEmpty() && nums[dq.peekLast()]< element)
+            {
+                dq.pollLast();
             }
-
-            // 2. Remove elements smaller than the current element (back of deque)
-            while (!deque.isEmpty() && nums[deque.peekLast()] <= nums[i]) {
-                deque.pollLast();
-            }
-
-            // 3. Add current element's index
-            deque.offerLast(i);
-
-            // 4. Record maximum once we have processed at least k elements
-            if (i >= k - 1) {
-                result[i - k + 1] = nums[deque.peekFirst()];
-            }
+            //in any condition chahe remove kro ya nhi, insert to krna hi h
+            dq.offerLast(i);
         }
+        //find ans for frst window
+        ans[ansIndex++]=nums[dq.peekFirst()];
 
-        return result;
+        //step2
+        //rem windows ko explore kro: reove>addition>ans, same as above
+        for(int i=k;i<n;i++)
+        {
+            //remove
+            while (!dq.isEmpty() && dq.peekFirst() <= i - k)
+            {
+                dq.pollFirst();
+            }
+            //addition
+            while(!dq.isEmpty() && nums[dq.peekLast()] < nums[i])
+            {
+                dq.pollLast();
+            }
+            //current element k index ko insert to kra hi h 
+            dq.offerLast(i);
+
+            //ans
+            ans[ansIndex++] = nums[dq.peekFirst()];
+           }
+           return ans;
+
     }
 }
